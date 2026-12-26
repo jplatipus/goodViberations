@@ -147,16 +147,10 @@ class EditEntryFieldActivity : AppCompatActivity() {
         dataLayer.saveEntry(entryData)
 
         finish()
-        val intent = Intent(this, EditEntryActivity::class.java)
-        intent.putExtra("entryName", entryData.name)
-        startActivity(intent)
     }
 
     private fun navigateBackToEditEntry() {
         finish()
-        val intent = Intent(this, EditEntryActivity::class.java)
-        intent.putExtra("entryName", entryData.name)
-        startActivity(intent)
     }
 
     private fun openHelp() {

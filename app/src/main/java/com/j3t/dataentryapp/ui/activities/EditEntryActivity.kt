@@ -96,12 +96,20 @@ class EditEntryActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        initDataAndUi()
+    }
+
     private fun initDataAndUi() {
         selectedListIndex = -1
         if (entryName.isBlank()) {
             entryData = DataEntry(name = "")
         } else {
             entryData = dataLayer.loadEntry(entryName)
+            if (entryData.name.isNotBlank() && entryData.name != "entry $entryName not found") {
+                entryName = entryData.name
+            }
         }
 
         txtEntryName.setText(entryData.name)
